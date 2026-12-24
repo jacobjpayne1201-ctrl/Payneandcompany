@@ -22,6 +22,8 @@
      note      optional highlighted line (a special, a concession, etc.)
      photos    [ "images/file-name.jpg", "Short description of the photo" ]
                First photo is the cover. Put the image files in /images.
+               The description is read aloud to blind visitors, so say what
+               the photo shows (e.g. "Private office with window"), not "photo 1".
                Leave the list empty  []  to show a "Photos coming soon" panel.
    ───────────────────────────────────────────────────────────────────────── */
 
