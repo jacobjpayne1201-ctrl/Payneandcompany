@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('js');</script>
 <title>Payne & Company — Commercial Real Estate, Colorado Springs</title>
 <meta name="description" content="Family-owned commercial real estate in Colorado Springs for 30+ years. Retail and office space for lease directly from the owner.">
 <meta property="og:title" content="Payne & Company — Commercial Space For Lease in Colorado Springs">
@@ -27,8 +28,8 @@
     --gilt:       #C4AA7A;
     --gilt-light: #DDC99A;
     --cream:      #EDE8D8;
-    --text-muted: rgba(237,232,216,0.62);
-    --text-dim:   rgba(237,232,216,0.42);
+    --text-muted: rgba(237,232,216,0.74);
+    --text-dim:   rgba(237,232,216,0.66);
     --border:     rgba(196,170,122,0.18);
     --border-dim: rgba(237,232,216,0.09);
     --pad-x:      clamp(1.5rem, 4vw, 3rem);
@@ -50,6 +51,11 @@
   }
   img { max-width: 100%; display: block; }
   a { color: inherit; }
+  .footer-right a, .dlg-direct a, .lease-empty a, .contact-head a { text-decoration: underline; text-underline-offset: 3px; }
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
   :focus-visible { outline: 2px solid var(--gilt-light); outline-offset: 3px; }
   .wrap { max-width: var(--max); margin: 0 auto; }
   .skip {
@@ -82,6 +88,7 @@
   .nav-links a {
     font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
     color: var(--text-muted); text-decoration: none; transition: color 0.2s;
+    display: inline-block; padding: 0.5rem 0;
   }
   .nav-links a:hover { color: var(--gilt-light); }
   .nav-links .nav-cta {
@@ -165,7 +172,7 @@
   .hero-stat:first-child { padding-left: 0; }
   .hero-stat:last-child { border-right: none; }
   .hero-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 600; color: var(--gilt); line-height: 1; }
-  .hero-stat-label { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); }
+  .hero-stat-label { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); }
 
   /* ── BUTTONS ── */
   .btn-gilt, .btn-ghost {
@@ -198,8 +205,8 @@
     margin-bottom: 3.5rem;
   }
   .section-intro { max-width: 400px; font-size: 0.95rem; line-height: 1.8; color: var(--text-muted); }
-  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s, transform 0.7s; }
-  .reveal.visible { opacity: 1; transform: none; }
+  html.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s, transform 0.7s; }
+  html.js .reveal.visible { opacity: 1; transform: none; }
   .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; }
 
   /* ── FOR LEASE ── */
@@ -242,7 +249,7 @@
     transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
   }
   .space-card:hover { border-color: var(--border); transform: translateY(-3px); box-shadow: 0 18px 40px rgba(0,0,0,0.25); }
-  .space-card.is-leased { opacity: 0.6; }
+  .space-card.is-leased .space-media img { filter: grayscale(1) brightness(0.6); }
   .space-media {
     position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--navy-mid);
     border: none; padding: 0; cursor: pointer; display: block; width: 100%;
@@ -286,7 +293,7 @@
   }
   .space-fact { padding: 0.85rem 0.25rem; display: flex; flex-direction: column; gap: 0.25rem; }
   .space-fact + .space-fact { border-left: 1px solid var(--border-dim); padding-left: 0.85rem; }
-  .space-fact dt { font-size: 0.56rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); }
+  .space-fact dt { font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); }
   .space-fact dd { font-size: 0.88rem; color: var(--cream); }
   .space-fact dd.tbd { color: var(--text-muted); font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 0.98rem; }
   .space-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
@@ -354,7 +361,7 @@
   .dlg-specs { margin-top: 0.25rem; }
   .dlg-spec { display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border-dim); }
   .dlg-spec:first-child { border-top: 1px solid var(--border-dim); }
-  .dlg-spec dt { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); white-space: nowrap; }
+  .dlg-spec dt { font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-dim); white-space: nowrap; }
   .dlg-spec dd { font-size: 0.87rem; text-align: right; line-height: 1.5; }
   .dlg-note { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic; color: var(--gilt-light); }
   .dlg-actions { margin-top: auto; padding-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
@@ -379,7 +386,7 @@
   .process-body { font-size: 0.88rem; line-height: 1.75; color: var(--text-muted); }
   .process-detail {
     margin-top: auto; padding-top: 1.5rem; border-top: 1px solid var(--border-dim);
-    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gilt); opacity: 0.8;
+    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gilt);
   }
 
   /* ── STATEMENT ── */
@@ -390,7 +397,7 @@
   .statement-divider { width: 48px; height: 1px; background: var(--gilt); opacity: 0.5; }
 
   /* ── CRITERIA ── */
-  .criteria-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border-dim); }
+  .criteria-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1px; background: var(--border-dim); }
   .criteria-card { background: var(--navy); padding: 2.5rem 2rem; display: flex; flex-direction: column; gap: 1rem; transition: background 0.3s; }
   .criteria-card:hover { background: var(--navy-hover); }
   .criteria-icon { width: 36px; height: 36px; border: 1px solid rgba(196,170,122,0.3); display: flex; align-items: center; justify-content: center; color: var(--gilt); font-size: 0.9rem; }
@@ -401,6 +408,8 @@
   #contact { background: var(--forest-mid); border-top: 1px solid rgba(61,107,87,0.4); }
   .contact-head { text-align: center; max-width: 640px; margin: 0 auto 3.5rem; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
   .contact-head .section-label { justify-content: center; }
+  .contact-head .section-label { color: var(--gilt-light); }
+  .contact-head .section-label::before { background: var(--gilt-light); }
   .contact-head p { font-size: 0.95rem; line-height: 1.8; color: rgba(237,232,216,0.72); }
   .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(237,232,216,0.12); border: 1px solid rgba(237,232,216,0.12); }
   .contact-card { background: var(--forest-mid); padding: 2.25rem 2rem; display: flex; flex-direction: column; gap: 0.9rem; }
@@ -409,6 +418,13 @@
   .contact-card .btn-gilt, .contact-card .btn-ghost { align-self: flex-start; }
   .contact-card .btn-ghost { border-color: rgba(237,232,216,0.35); }
 
+  /* ── ACCESSIBILITY STATEMENT ── */
+  #accessibility { padding-top: 3.5rem; padding-bottom: 3.5rem; border-bottom: none; }
+  .a11y { max-width: 760px; display: flex; flex-direction: column; gap: 0.9rem; }
+  .a11y-heading { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; }
+  .a11y p { font-size: 0.88rem; line-height: 1.75; color: var(--text-muted); }
+  .a11y a { color: var(--gilt-light); text-decoration: underline; text-underline-offset: 3px; }
+
   /* ── FOOTER ── */
   footer { padding: 2.5rem var(--pad-x); background: var(--navy-deep); border-top: 1px solid var(--border-dim); position: relative; z-index: 1; }
   .footer-inner { max-width: var(--max); margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
@@ -416,7 +432,7 @@
   .footer-pillars { display: flex; align-items: center; gap: 0.75rem; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-muted); }
   .footer-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--gilt); opacity: 0.4; }
   .footer-right { font-size: 0.68rem; letter-spacing: 0.1em; color: var(--text-dim); }
-  .footer-right a { color: var(--text-muted); text-decoration: none; }
+  .footer-right a { color: var(--cream); display: inline-block; padding: 0.35rem 0; }
   .footer-right a:hover { color: var(--gilt-light); }
 
   @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
@@ -424,7 +440,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .reveal { opacity: 1; transform: none; transition: none; }
+    html.js .reveal { opacity: 1; transform: none; transition: none; }
     .hero-eyebrow, .hero-headline, .hero-body, .hero-actions, .hero-stats { opacity: 1; animation: none; }
     .space-card, .space-media img { transition: none; }
   }
@@ -491,8 +507,8 @@
 <main>
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-diamond"></div>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-diamond" aria-hidden="true"></div>
   <div class="hero-content">
     <div class="hero-eyebrow">Payne &amp; Company, LLC — Colorado Springs</div>
     <h1 class="hero-headline">We see <em>value</em><br>where others see <em>vacancy.</em></h1>
@@ -527,9 +543,9 @@
     </div>
 
     <div class="lease-perks reveal">
-      <div class="lease-perk"><div class="lease-perk-mark"></div><div><strong>Deal with the owner</strong><span>One conversation, no middlemen, terms we can settle quickly.</span></div></div>
-      <div class="lease-perk"><div class="lease-perk-mark"></div><div><strong>Managed in-house</strong><span>Repairs and questions go straight to the family that owns the building.</span></div></div>
-      <div class="lease-perk"><div class="lease-perk-mark"></div><div><strong>Flexible on fit</strong><span>Spaces ready for you to finish out to your own use.</span></div></div>
+      <div class="lease-perk"><div class="lease-perk-mark" aria-hidden="true"></div><div><strong>Deal with the owner</strong><span>One conversation, no middlemen, terms we can settle quickly.</span></div></div>
+      <div class="lease-perk"><div class="lease-perk-mark" aria-hidden="true"></div><div><strong>Managed in-house</strong><span>Repairs and questions go straight to the family that owns the building.</span></div></div>
+      <div class="lease-perk"><div class="lease-perk-mark" aria-hidden="true"></div><div><strong>Flexible on fit</strong><span>Spaces ready for you to finish out to your own use.</span></div></div>
     </div>
 
     <div class="lease-toolbar">
@@ -574,19 +590,19 @@
     <div class="process-grid">
       <div class="process-card reveal">
         <div class="process-num">01</div>
-        <div class="process-title">Acquisition</div>
+        <h3 class="process-title">Acquisition</h3>
         <p class="process-body">We identify aged commercial assets in the Colorado Springs market — vacant lots, distressed buildings, underutilized mixed-use — where others see a problem and we see potential.</p>
         <div class="process-detail">Off-Market · Direct Negotiation · Value-Add</div>
       </div>
       <div class="process-card reveal d1">
         <div class="process-num">02</div>
-        <div class="process-title">Restoration</div>
+        <h3 class="process-title">Restoration</h3>
         <p class="process-body">From ground-up warehouse builds to full commercial rehabs, we invest the capital and the time to bring properties back to their best and highest use — without cutting corners.</p>
         <div class="process-detail">Rehab · Ground-Up · Adaptive Reuse</div>
       </div>
       <div class="process-card reveal d2">
         <div class="process-num">03</div>
-        <div class="process-title">Holdings</div>
+        <h3 class="process-title">Holdings</h3>
         <p class="process-body">We hold what we build. Our portfolio is a long-term asset base managed in-house — leased, maintained, and operated by the same family that acquired and restored it.</p>
         <div class="process-detail">Long-Term Hold · In-House Management</div>
       </div>
@@ -597,14 +613,14 @@
 <!-- BRAND STATEMENT -->
 <section id="statement" class="band">
   <div class="statement-inner">
-    <div class="statement-divider reveal"></div>
+    <div class="statement-divider reveal" aria-hidden="true"></div>
     <blockquote class="statement-quote reveal d1">
       "Forgotten properties don't need to stay that way.<br>They need <strong>the right owner.</strong>"
     </blockquote>
     <p class="statement-body reveal d2">
       Payne &amp; Company has operated in the Colorado Springs market for over 30 years. We are a family business in the truest sense — patient capital, hands-on management, and a long-term view on every asset we touch. We don't answer to investors. We answer to the communities our properties sit in.
     </p>
-    <div class="statement-divider reveal d3"></div>
+    <div class="statement-divider reveal d3" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -620,23 +636,23 @@
     </div>
     <div class="criteria-grid">
       <div class="criteria-card reveal">
-        <div class="criteria-icon">⬡</div>
-        <div class="criteria-title">Aged Commercial</div>
+        <div class="criteria-icon" aria-hidden="true">⬡</div>
+        <h3 class="criteria-title">Aged Commercial</h3>
         <p class="criteria-body">Buildings with good bones but years of deferred maintenance. We see the structure, not the surface — and we invest to bring it back.</p>
       </div>
       <div class="criteria-card reveal d1">
-        <div class="criteria-icon">⬡</div>
-        <div class="criteria-title">Vacant &amp; Distressed</div>
+        <div class="criteria-icon" aria-hidden="true">⬡</div>
+        <h3 class="criteria-title">Vacant &amp; Distressed</h3>
         <p class="criteria-body">Long-vacant storefronts, underutilized lots, and properties with title or structural complexity that most buyers walk away from.</p>
       </div>
       <div class="criteria-card reveal d2">
-        <div class="criteria-icon">⬡</div>
-        <div class="criteria-title">Mixed-Use Opportunity</div>
+        <div class="criteria-icon" aria-hidden="true">⬡</div>
+        <h3 class="criteria-title">Mixed-Use Opportunity</h3>
         <p class="criteria-body">Properties with the potential for combined commercial and residential use — maximizing value while serving more of the community.</p>
       </div>
       <div class="criteria-card reveal d3">
-        <div class="criteria-icon">⬡</div>
-        <div class="criteria-title">Off-Market Deals</div>
+        <div class="criteria-icon" aria-hidden="true">⬡</div>
+        <h3 class="criteria-title">Off-Market Deals</h3>
         <p class="criteria-body">We prefer direct conversations with owners over listed transactions. If you have a property you're looking to move, we'd like to talk.</p>
       </div>
     </div>
@@ -666,9 +682,16 @@
       <div class="contact-card reveal d2">
         <h3>Book a meeting</h3>
         <p>Pick a time that works for you. Phone, Google Meet, or in person — whatever's easiest.</p>
-        <a class="btn-ghost" href="https://cal.com/jacob-payne-35dh7w" target="_blank" rel="noopener">Schedule A Meeting</a>
+        <a class="btn-ghost" href="https://cal.com/jacob-payne-35dh7w" target="_blank" rel="noopener">Schedule A Meeting<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
     </div>
+  </div>
+</section>
+<section id="accessibility" class="band band-deep" aria-labelledby="a11y-heading">
+  <div class="wrap a11y">
+    <h2 id="a11y-heading" class="a11y-heading">Accessibility</h2>
+    <p>Payne &amp; Company wants everyone to be able to use this website, including people who use screen readers, keyboard navigation, magnification, or other assistive technology. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2, Level AA, and we review the site as it changes.</p>
+    <p>If anything on this site is hard to use, or you'd like listing information in another format, email <a href="mailto:jacob@payneandcompany.net?subject=Website%20Accessibility">jacob@payneandcompany.net</a> and we'll get back to you promptly with the information you need.</p>
   </div>
 </section>
 </main>
@@ -677,9 +700,10 @@
   <div class="footer-inner">
     <div class="footer-logo">Payne &amp; Company</div>
     <div class="footer-pillars">
-      <span>Acquisition</span><span class="footer-dot"></span><span>Restoration</span><span class="footer-dot"></span><span>Holdings</span>
+      <span>Acquisition</span><span class="footer-dot" aria-hidden="true"></span><span>Restoration</span><span class="footer-dot" aria-hidden="true"></span><span>Holdings</span>
     </div>
-    <div class="footer-right">Colorado Springs, CO &nbsp;·&nbsp; <a href="mailto:jacob@payneandcompany.net">jacob@payneandcompany.net</a> &nbsp;·&nbsp; © <span id="year">2026</span></div>
+    <div class="footer-right">
+      <a href="#accessibility">Accessibility</a> &nbsp;·&nbsp; Colorado Springs, CO &nbsp;·&nbsp; <a href="mailto:jacob@payneandcompany.net">jacob@payneandcompany.net</a> &nbsp;·&nbsp; © <span id="year">2026</span></div>
   </div>
 </footer>
 
@@ -697,6 +721,11 @@
   toggle.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', open);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && nav.classList.contains('open')) {
+      nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.focus();
+    }
   });
   nav.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
     nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false');
@@ -742,9 +771,9 @@
       : placeholder('Photos coming soon');
     return `
       <article class="space-card reveal ${i % 3 ? 'd' + (i % 3) : ''} ${isLeased(l) ? 'is-leased' : ''}" data-type="${esc(l.type)}">
-        <button class="space-media" type="button" data-open="${esc(l.id)}" aria-label="View details and photos for ${esc(l.title)}">
+        <div class="space-media" data-open="${esc(l.id)}">
           ${media}${badges(l)}
-        </button>
+        </div>
         <div class="space-body">
           <h3 class="space-title">${esc(l.title)}</h3>
           <div class="space-city">${esc(l.city)}</div>
@@ -755,8 +784,8 @@
             ${fact('Lease', l.lease, 'TBA')}
           </dl>
           <div class="space-actions">
-            <button class="btn-ghost" type="button" data-open="${esc(l.id)}">View Details</button>
-            ${isLeased(l) ? '' : `<a class="btn-gilt" href="${mailto(l)}">${isSoon(l) ? 'Get Notified' : 'Inquire'}</a>`}
+            <button class="btn-ghost" type="button" data-open="${esc(l.id)}">View Details<span class="sr-only"> and photos for ${esc(l.title)}</span></button>
+            ${isLeased(l) ? '' : `<a class="btn-gilt" href="${mailto(l)}">${isSoon(l) ? 'Get Notified' : 'Inquire'}<span class="sr-only"> about ${esc(l.title)} by email</span></a>`}
           </div>
         </div>
       </article>`;
@@ -802,7 +831,7 @@
     gal.querySelector('.dlg-caption .cap').textContent = alt || '';
     gal.querySelector('.dlg-caption .idx').textContent = `${idx + 1} / ${photos.length}`;
     gal.querySelectorAll('.dlg-thumb').forEach((t, n) => {
-      t.setAttribute('aria-current', n === idx);
+      if (n === idx) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
       if (n === idx) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     });
   }
@@ -815,7 +844,7 @@
         <img src="" alt="">
         ${photos.length > 1 ? `<button class="dlg-arrow dlg-prev" type="button" aria-label="Previous photo">&#8249;</button>
         <button class="dlg-arrow dlg-next" type="button" aria-label="Next photo">&#8250;</button>` : ''}
-        <div class="dlg-caption"><span class="cap"></span><span class="idx"></span></div>
+        <div class="dlg-caption" aria-live="polite"><span class="cap"></span><span class="idx"></span></div>
       </div>
       ${photos.length > 1 ? `<div class="dlg-thumbs">${photos.map((p, n) =>
         `<button class="dlg-thumb" type="button" data-i="${n}" aria-label="Photo ${n + 1}: ${esc(p[1])}"><img src="${esc(p[0])}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}`
@@ -828,7 +857,7 @@
 
     info.innerHTML = `
       ${badges(l)}
-      <h3 class="dlg-title" id="dlg-title">${esc(l.title)}</h3>
+      <h2 class="dlg-title" id="dlg-title">${esc(l.title)}</h2>
       <div class="space-city">${esc(l.city)}</div>
       <p class="dlg-text">${esc(l.details || l.summary)}</p>
       <dl class="dlg-specs">${specs.map(([k, v]) => `<div class="dlg-spec"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
@@ -836,7 +865,7 @@
       <div class="dlg-actions">
         ${isLeased(l) ? `<a class="btn-ghost" href="mailto:${EMAIL}?subject=Space%20Request">Ask About Similar Space</a>` : `
         <a class="btn-gilt" href="${mailto(l)}">${isSoon(l) ? 'Get Notified When Ready' : 'Inquire About This Space'}</a>
-        <a class="btn-ghost" href="${CAL}" target="_blank" rel="noopener">${isSoon(l) ? 'Book A Call' : 'Schedule A Showing'}</a>`}
+        <a class="btn-ghost" href="${CAL}" target="_blank" rel="noopener">${isSoon(l) ? 'Book A Call' : 'Schedule A Showing'}<span class="sr-only"> (opens in a new tab)</span></a>`}
         <p class="dlg-direct">Or email <a href="${mailto(l)}">${EMAIL}</a></p>
       </div>`;
 
